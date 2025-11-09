@@ -1,0 +1,86 @@
+<div class="main-content" >
+  <div class="section-content section-content-p30">
+    <div class="container-fluid">
+      <div class="row">
+        <h4>Category: {{ theCategoryName }}</h4>
+
+        <!-- loop over the collection of products -->
+        <div *ngFor="let tempProduct of products" class="col-md-3">
+          <div class="product-box">
+            <a routerLink="/products/{{ tempProduct.id }}">
+              <!-- Hiển thị hình ảnh -->
+              <!-- Khi chạy ng serve thì sẽ được thay thế bằng gtrị thực(file ảnh trong assets/products/) -->
+              <img src="{{ tempProduct.imageUrl }}" class="img-responsive" />
+            </a>
+
+            <br>
+            
+            <a routerLink="/products/{{ tempProduct.id }}">
+              <h1>{{ tempProduct.name }}</h1>
+            </a>
+
+            <div class="price">
+              {{ tempProduct.unitPrice | currency : "USD" }}
+            </div>
+            <button
+              (click)="addToCart(tempProduct)"
+              class="btn btn-dark btn-sm"
+            >
+              Add to cart
+            </button>
+          </div>
+        </div>
+
+        <!-- if products empty then display a message -->
+        <div
+          *ngIf="products?.length == 0"
+          class="alert alert-warning col-md-12"
+          role="alert"
+        >
+          No products found.
+        </div>
+      </div>
+
+      <!-- begin footer -->
+      <div class="footer-pagination">
+        <div class="row">
+          <div class="col-md-6"></div>
+
+          <div class="col-md-6">
+            <div class="row">
+              <div class="col-md-9" style="padding-left: 30%">
+                <!-- ngb-pagination : tạo giao diện phân trang, giúp hiển thị các nút điều hướng 1,2,3..  -->
+                <!-- (pageChange): Gọi lại listProducts() khi người dùng chuyển trang để tải dữ liệu mới.  -->
+                <ngb-pagination
+                  [(page)]="thePageNumber"
+                  [pageSize]="thePageSize"
+                  [collectionSize]="theTotalElements"
+                  [maxSize]="5"
+                  [boundaryLinks]="true"
+                  (pageChange)="listProducts()"
+                >
+                </ngb-pagination>
+              </div>
+              <!-- tùy chỉnh số spham mỗi page -->
+              <div class="col-md-3-mt-2" style="text-align: right">
+                <span class="mr-2">Page Size</span>
+
+                <select
+                  #myPageSelect
+                  (change)="updatePageSize(myPageSelect.value)"
+                >
+                  <option select="true">5</option>
+                  <option>7</option>
+                  <option>10</option>
+                  <option>20</option>
+                  <option>25</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end footer -->
+    </div>
+  </div>
+</div>

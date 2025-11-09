@@ -1,0 +1,32 @@
+<div class="form-header">
+  <input
+    #myInput 
+    type="text"
+    placeholder="Search for products ..."
+    class="au-input au-input-xl"
+   (keyup.enter)="doSearch(myInput.value)"/>  
+   <!-- gọi method doSearch và truyền vào gtri từ ô nhập liệu (myInput.value)  -->
+  <button (click)="doSearch(myInput.value)" class="au-btn-submit">
+    Search
+  </button>
+</div> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+#myInput: Biến tham chiếu mẫu để truy cập ô nhập liệu.
+(keyup.enter): Lắng nghe sự kiện nhấn phím Enter.
+(click): Lắng nghe sự kiện nhấn nút Search.
+doSearch(myInput.value): Gọi phương thức doSearch và truyền giá trị từ ô nhập liệu (myInput.value).
+-->
